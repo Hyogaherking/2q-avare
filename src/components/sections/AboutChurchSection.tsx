@@ -8,6 +8,7 @@ interface Tile {
   alt: string
   hint: string
   className: string
+  image?: string
 }
 
 const tiles: readonly Tile[] = [
@@ -17,6 +18,7 @@ const tiles: readonly Tile[] = [
     alt: 'Igreja reunida em adoração durante a celebração',
     hint: '/public/media/igreja/adoracao.webp',
     className: 'col-span-2 row-span-2 aspect-[4/3] sm:aspect-auto',
+    image: '/media/igreja/adoracao.jpg',
   },
   {
     id: 'comunhao',
@@ -38,6 +40,7 @@ const tiles: readonly Tile[] = [
     alt: 'Momento da pregação da Palavra',
     hint: '/public/media/igreja/palavra.webp',
     className: 'col-span-2 aspect-[16/9]',
+    image: '/media/igreja/palavra.jpg',
   },
 ]
 
@@ -80,7 +83,17 @@ export function AboutChurchSection(): JSX.Element {
               transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
               className={`group relative overflow-hidden rounded-2xl border border-stroke bg-surface ${tile.className}`}
             >
-              <MediaPlaceholder label={tile.alt} hint={tile.hint} className="h-full" compact />
+              {tile.image ? (
+                <img
+                  src={tile.image}
+                  alt={tile.alt}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <MediaPlaceholder label={tile.alt} hint={tile.hint} className="h-full" compact />
+              )}
               <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:opacity-100">
                 <span className="rounded-full border border-white/15 bg-black/55 px-3 py-1 text-xs text-text backdrop-blur-sm">
                   {tile.caption}

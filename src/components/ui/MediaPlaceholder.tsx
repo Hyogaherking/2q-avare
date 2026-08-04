@@ -6,6 +6,12 @@ interface Props {
   hint?: string
   className?: string
   compact?: boolean
+  /** Onde ancorar o selo "Foto real em breve". Use 'top' quando o próprio
+   *  elemento já tem uma legenda real ancorada embaixo (evita sobreposição). */
+  position?: 'top' | 'bottom'
+  /** Quando false, mostra só o gradiente decorativo (sem selo/legenda) —
+   *  para usos como fundo de vídeo, onde há bastante conteúdo real por cima. */
+  showBadge?: boolean
 }
 
 /**
@@ -13,13 +19,21 @@ interface Props {
  * Nunca usa banco de imagens nem rostos gerados — apenas uma composição
  * em gradiente com o nome do arquivo esperado.
  */
-export function MediaPlaceholder({ label, hint, className, compact = false }: Props): JSX.Element {
+export function MediaPlaceholder({
+  label,
+  hint,
+  className,
+  compact = false,
+  position = 'bottom',
+  showBadge = true,
+}: Props): JSX.Element {
   return (
     <div
       role="img"
       aria-label={`Espaço reservado para foto: ${label}`}
       className={cn(
-        'relative flex h-full w-full items-end overflow-hidden bg-surface',
+        'relative flex h-full w-full overflow-hidden bg-surface',
+        position === 'top' ? 'items-start' : 'items-end',
         className,
       )}
     >
@@ -35,18 +49,20 @@ export function MediaPlaceholder({ label, hint, className, compact = false }: Pr
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,11,18,0.15)_0%,rgba(8,11,18,0.85)_100%)]"
       />
-      <div className={cn('relative z-10 w-full', compact ? 'p-3' : 'p-5')}>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.16em] text-muted backdrop-blur-sm">
-          <ImageIcon aria-hidden="true" className="h-3 w-3" />
-          Foto real em breve
-        </span>
-        {!compact && (
-          <p className="mt-2 max-w-[28ch] text-sm text-text/80">{label}</p>
-        )}
-        {hint && !compact && (
-          <p className="mt-1 font-mono text-[0.68rem] text-muted/80">{hint}</p>
-        )}
-      </div>
+      {showBadge && (
+        <div className={cn('relative z-10 w-full', compact ? 'p-3' : 'p-5')}>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.16em] text-muted backdrop-blur-sm">
+            <ImageIcon aria-hidden="true" className="h-3 w-3" />
+            Foto real em breve
+          </span>
+          {!compact && (
+            <p className="mt-2 max-w-[28ch] text-sm text-text/80">{label}</p>
+          )}
+          {hint && !compact && (
+            <p className="mt-1 font-mono text-[0.68rem] text-muted/80">{hint}</p>
+          )}
+        </div>
+      )}
     </div>
   )
 }

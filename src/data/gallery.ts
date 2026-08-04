@@ -14,8 +14,9 @@ export const galleryItems: readonly GalleryItem[] = [
     id: 'adoracao',
     category: 'Cultos',
     caption: 'Adoração',
-    alt: 'Momento de adoração durante um culto na 2ª Quadrangular de Avaré',
+    alt: 'Banda e pregador no palco durante um culto na 2ª Quadrangular de Avaré',
     span: 'lg',
+    src: '/media/gallery/adoracao.jpg',
   },
   {
     id: 'louvor',
@@ -37,6 +38,7 @@ export const galleryItems: readonly GalleryItem[] = [
     caption: 'Palavra',
     alt: 'Pregação da Palavra durante a celebração',
     span: 'md',
+    src: '/media/gallery/palavra.jpg',
   },
   {
     id: 'familias',

@@ -114,7 +114,12 @@ export function VideoBackground({
           decoding="async"
         />
       ) : (
-        <MediaPlaceholder label={placeholderLabel} hint={placeholderHint} className="h-full" />
+        <MediaPlaceholder
+          label={placeholderLabel}
+          hint={placeholderHint}
+          className="h-full"
+          showBadge={false}
+        />
       )}
 
       <div

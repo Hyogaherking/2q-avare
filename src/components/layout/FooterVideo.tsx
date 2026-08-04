@@ -27,6 +27,7 @@ export function FooterVideo(): JSX.Element {
     <footer className="grain relative overflow-hidden border-t border-stroke">
       <VideoBackground
         src="/media/footer-culto.mp4"
+        poster="/media/footer-poster.jpg"
         placeholderLabel="Vídeo da igreja reunida em adoração"
         placeholderHint="/public/media/footer-culto.mp4"
         overlayOpacity={0.78}

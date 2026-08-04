@@ -87,6 +87,7 @@ export function HeroSection({ ready }: Props): JSX.Element {
       <VideoBackground
         src="/media/hero-culto.mp4"
         hlsSrc={env.heroHlsUrl || undefined}
+        poster="/media/hero-poster.jpg"
         placeholderLabel="Vídeo de um culto na 2ª Quadrangular de Avaré"
         placeholderHint="/public/media/hero-culto.mp4"
         overlayOpacity={0.52}

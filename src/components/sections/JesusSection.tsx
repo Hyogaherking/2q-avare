@@ -9,6 +9,8 @@ import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { AnimatedBorder } from '@/components/ui/AnimatedBorder'
 
+const jesusImage = '/media/jesus.jpg'
+
 export function JesusSection(): JSX.Element {
   const whatsapp = whatsappLink(whatsappMessages.jesus)
 
@@ -127,11 +129,23 @@ export function JesusSection(): JSX.Element {
         >
           <AnimatedBorder rounded="rounded-3xl" always>
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-stroke bg-surface">
-              <MediaPlaceholder
-                label="Momento de oração e entrega durante um culto"
-                hint="/public/media/jesus.webp"
-                className="h-full"
-              />
+              {jesusImage ? (
+                <img
+                  src={jesusImage}
+                  alt="Momento de oração e entrega durante um culto"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <MediaPlaceholder
+                  label="Momento de oração e entrega durante um culto"
+                  hint="/public/media/jesus.webp"
+                  className="h-full"
+                  position="top"
+                  compact
+                />
+              )}
               <figcaption className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-7">
                 <blockquote className="display text-lg leading-snug text-text sm:text-2xl">
                   “Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.”
