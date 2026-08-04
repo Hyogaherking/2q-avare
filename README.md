@@ -10,6 +10,7 @@ Construído em React + Vite + TypeScript, tema escuro, foco em acolhimento, clar
 
 ## Sumário
 
+- [Atalhos de um clique (Windows)](#atalhos-de-um-clique-windows)
 - [Ver o site agora, sem instalar nada](#ver-o-site-agora-sem-instalar-nada)
 - [Como rodar](#como-rodar)
 - [Onde alterar cada informação](#onde-alterar-cada-informação)
@@ -22,6 +23,19 @@ Construído em React + Vite + TypeScript, tema escuro, foco em acolhimento, clar
 - [SEO e dados estruturados](#seo-e-dados-estruturados)
 - [Privacidade e LGPD](#privacidade-e-lgpd)
 - [Publicação](#publicação)
+
+---
+
+## Atalhos de um clique (Windows)
+
+Dois arquivos na raiz do projeto resolvem o dia a dia sem você precisar decorar comandos:
+
+| Arquivo | O que faz |
+|---|---|
+| `RODAR-SITE.bat` | Confere o Node.js, instala as dependências se faltarem, cria o `.env` se não existir, sobe o servidor e abre `http://localhost:5173` no navegador |
+| `INSTALAR-CLAUDE-CODE.bat` | Instala o Claude Code (script oficial da Anthropic) se ainda não estiver instalado e o abre já dentro desta pasta |
+
+Basta dar dois cliques. Se o Node.js não estiver instalado, o script avisa e indica onde baixar.
 
 ---
 
