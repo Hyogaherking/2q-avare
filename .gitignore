@@ -7,3 +7,7 @@ dist-ssr
 .DS_Store
 .vite
 coverage
+
+# Artefatos de build gerados localmente
+build-producao/
+2q-avare-PREVIEW.html
