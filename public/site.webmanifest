@@ -1,0 +1,11 @@
+{
+  "name": "2ª Igreja do Evangelho Quadrangular de Avaré",
+  "short_name": "2ª Quadrangular Avaré",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
