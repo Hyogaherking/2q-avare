@@ -129,3 +129,34 @@ export interface SubmitResult {
   ok: boolean
   message: string
 }
+
+/** Status de acompanhamento no painel administrativo. */
+export type SubmissionStatus = 'novo' | 'em_andamento' | 'concluido'
+
+export interface PrayerRequestRecord {
+  id: string
+  createdAt: string
+  updatedAt: string
+  name: string | null
+  whatsapp: string | null
+  request: string
+  confidential: boolean
+  status: SubmissionStatus
+  assignedTo: string | null
+  internalNotes: string | null
+}
+
+export interface VisitRequestRecord {
+  id: string
+  createdAt: string
+  updatedAt: string
+  name: string
+  whatsapp: string | null
+  visitDate: string | null
+  peopleCount: number
+  bringingChildren: boolean
+  notes: string | null
+  status: SubmissionStatus
+  assignedTo: string | null
+  internalNotes: string | null
+}

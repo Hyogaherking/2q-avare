@@ -49,7 +49,8 @@ export const privacySections: readonly PrivacySection[] = [
     id: 'acesso',
     title: 'Quem pode acessar',
     paragraphs: [
-      'Apenas a liderança e a equipe designada pela igreja têm acesso às informações recebidas, e somente para as finalidades descritas acima.',
+      'As informações enviadas nos formulários ficam guardadas em um banco de dados protegido por senha, acessível apenas por um painel administrativo restrito.',
+      'Apenas pessoas da liderança e da equipe designada pela igreja, individualmente cadastradas para ter acesso a esse painel, conseguem ver os dados recebidos — e somente para as finalidades descritas acima. Ninguém mais, incluindo outros visitantes do site, tem acesso a essas informações.',
     ],
   },
   {

@@ -1,14 +1,15 @@
-import { env } from './env'
+import { supabase } from './supabase'
 import type { PrayerRequestPayload, SubmitResult, VisitRequestPayload } from '@/types'
 
-const TIMEOUT_MS = 12_000
-
-async function post<T extends object>(path: string, payload: T): Promise<SubmitResult> {
-  // Sem endpoint configurado usamos o modo simulado, útil em desenvolvimento.
-  if (!env.apiUrl) {
+async function insert(
+  table: 'prayer_requests' | 'visit_requests',
+  row: Record<string, unknown>,
+): Promise<SubmitResult> {
+  // Sem Supabase configurado usamos o modo simulado, útil em desenvolvimento.
+  if (!supabase) {
     if (import.meta.env.DEV) {
       await new Promise((resolve) => setTimeout(resolve, 900))
-      return { ok: true, message: 'Envio simulado (VITE_API_URL não configurada).' }
+      return { ok: true, message: 'Envio simulado (Supabase não configurado — veja docs/PAINEL-ADMINISTRATIVO.md).' }
     }
     return {
       ok: false,
@@ -16,45 +17,36 @@ async function post<T extends object>(path: string, payload: T): Promise<SubmitR
     }
   }
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+  const { error } = await supabase.from(table).insert(row)
 
-  try {
-    const response = await fetch(`${env.apiUrl.replace(/\/$/, '')}${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    })
-
-    if (!response.ok) {
-      return {
-        ok: false,
-        message:
-          response.status === 429
-            ? 'Muitas tentativas em pouco tempo. Aguarde alguns instantes e tente novamente.'
-            : 'Não conseguimos enviar sua mensagem agora. Tente novamente em instantes.',
-      }
-    }
-
-    return { ok: true, message: 'Mensagem enviada.' }
-  } catch (error) {
-    const aborted = error instanceof DOMException && error.name === 'AbortError'
+  if (error) {
     return {
       ok: false,
-      message: aborted
-        ? 'O envio demorou mais do que o esperado. Verifique sua conexão e tente novamente.'
-        : 'Não conseguimos enviar sua mensagem agora. Tente novamente em instantes.',
+      message: 'Não conseguimos enviar sua mensagem agora. Tente novamente em instantes.',
     }
-  } finally {
-    clearTimeout(timer)
   }
+
+  return { ok: true, message: 'Mensagem enviada.' }
 }
 
 export function submitVisitRequest(payload: VisitRequestPayload): Promise<SubmitResult> {
-  return post('/visita', payload)
+  return insert('visit_requests', {
+    name: payload.name,
+    whatsapp: payload.whatsapp ?? null,
+    visit_date: payload.visitDate ?? null,
+    people_count: payload.peopleCount,
+    bringing_children: payload.bringingChildren,
+    notes: payload.notes ?? null,
+    consent: payload.consent,
+  })
 }
 
 export function submitPrayerRequest(payload: PrayerRequestPayload): Promise<SubmitResult> {
-  return post('/oracao', payload)
+  return insert('prayer_requests', {
+    name: payload.name ?? null,
+    whatsapp: payload.whatsapp ?? null,
+    request: payload.request,
+    confidential: payload.confidential,
+    consent: payload.consent,
+  })
 }

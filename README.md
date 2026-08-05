@@ -145,34 +145,33 @@ a imagem.
 
 ---
 
-## Formulários e backend
+## Formulários, backend e painel administrativo
 
-Os dois formulários (visita e oração) enviam `POST` em JSON para o endpoint configurado em
-`VITE_API_URL`:
+Os dois formulários (visita e oração) gravam direto no banco de dados via
+[Supabase](https://supabase.com) (`src/lib/api.ts` → `src/lib/supabase.ts`):
 
-| Formulário | Rota | Corpo |
+| Formulário | Tabela | Campos |
 |---|---|---|
-| Planejar visita | `POST {VITE_API_URL}/visita` | `{ name, whatsapp?, visitDate?, peopleCount, bringingChildren, notes?, consent }` |
-| Pedido de oração | `POST {VITE_API_URL}/oracao` | `{ name?, whatsapp?, request, confidential, consent }` |
+| Planejar visita | `visit_requests` | `name, whatsapp?, visit_date?, people_count, bringing_children, notes?, consent` |
+| Pedido de oração | `prayer_requests` | `name?, whatsapp?, request, confidential, consent` |
 
-Qualquer resposta `2xx` é tratada como sucesso; `429` gera uma mensagem específica de "muitas
-tentativas". Sem `VITE_API_URL` definida, o envio é **simulado** em desenvolvimento e desativado
-em produção (o site orienta a pessoa a usar o WhatsApp).
+Sem `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` definidas, o envio é **simulado** em
+desenvolvimento e desativado em produção (o site orienta a pessoa a usar o WhatsApp).
 
 O front já cuida de: validação de campos, máscara de telefone, estados de envio/sucesso/erro,
 bloqueio de envio duplicado e um campo *honeypot* contra robôs.
 
-### O que o backend precisa garantir
+Os pedidos ficam visíveis para a equipe em um **painel administrativo** protegido por login, em
+`/admin` — lá dá para ver, filtrar por status (Novo / Em andamento / Concluído), atribuir um
+responsável e deixar observações internas. Row Level Security no Postgres garante que o site só
+consegue *inserir* pedidos; só um usuário logado e cadastrado como admin consegue *ler* ou
+*atualizar*. Há também uma notificação por e-mail opcional a cada novo envio.
 
-Pedidos de oração são **dados sensíveis**. Ao implementar o endpoint:
+**Passo a passo completo de configuração (criar o projeto Supabase, rodar o schema, cadastrar o
+primeiro administrador e ativar o e-mail de notificação): [`docs/PAINEL-ADMINISTRATIVO.md`](docs/PAINEL-ADMINISTRATIVO.md).**
 
-- Servir sempre sob HTTPS.
-- Aplicar limite de requisições por IP (ex.: 5 envios a cada 10 minutos).
-- Validar novamente todos os campos no servidor.
-- Restringir o acesso aos dados à equipe responsável.
-- Definir política de retenção (sugerido: 6 meses para oração, 12 meses para visitas).
-- Nunca expor pedidos publicamente nem enviá-los a ferramentas de análise.
-- Não guardar segredos no frontend — chaves de e-mail, banco ou API ficam só no servidor.
+Pedidos de oração são **dados sensíveis** — nunca são publicados no site, nunca são salvos no
+navegador e o conteúdo nunca é enviado a ferramentas de análise (`src/lib/analytics.ts`).
 
 ---
 
@@ -188,7 +187,7 @@ Veja `.env.example` para a lista comentada. Resumo:
 | `VITE_INSTAGRAM_URL`, `VITE_FACEBOOK_URL`, `VITE_YOUTUBE_URL` | Redes sociais |
 | `VITE_LIVE_STREAM_URL` | Link da transmissão ao vivo |
 | `VITE_HERO_HLS_URL` | Stream HLS do vídeo do hero |
-| `VITE_API_URL` | Base dos endpoints dos formulários |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Backend dos formulários e do painel `/admin` (veja `docs/PAINEL-ADMINISTRATIVO.md`) |
 | `VITE_MAPS_EMBED_URL` | URL alternativa de incorporação do mapa |
 | `VITE_ANALYTICS_DOMAIN`, `VITE_ANALYTICS_SRC` | Analytics opcional |
 
@@ -214,13 +213,19 @@ src/
 ├── data/            church, services, events, ministries, testimonials, beliefs, faq,
 │                    gallery, navigation, privacy
 ├── hooks/           useNextService, usePrefersReducedMotion, useFocusTrap, useScrollLock,
-│                    useSessionFlag
-├── lib/             schedule, calendar, share, api, analytics, env, utils, site-ui
+│                    useSessionFlag, useNoIndex
+├── lib/             schedule, calendar, share, api, supabase, adminAuth, adminData,
+│                    analytics, env, utils, site-ui
 ├── pages/           HomePage, PrivacyPage, NotFoundPage
+│   └── admin/       AdminLoginPage, AdminDashboardPage, RequireAdminAuth (rota /admin)
 ├── types/           interfaces de Service, Event, Ministry, Testimonial, Belief, Gallery…
 ├── App.tsx
 ├── main.tsx
 └── index.css
+
+supabase/
+├── schema.sql                          Tabelas, RLS e gatilhos (rodar no SQL Editor)
+└── functions/notify-new-submission/    Edge Function opcional de e-mail (ver docs/PAINEL-ADMINISTRATIVO.md)
 ```
 
 ---
@@ -314,7 +319,8 @@ npm run build
 
 - [ ] `VITE_WHATSAPP_NUMBER` preenchido
 - [ ] Redes sociais conferidas no `.env`
-- [ ] `VITE_API_URL` apontando para o endpoint dos formulários
+- [ ] `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` configuradas (veja `docs/PAINEL-ADMINISTRATIVO.md`)
+- [ ] Primeiro usuário administrador cadastrado em `admin_users`
 - [ ] Fotos e vídeos reais em `public/media/`
 - [ ] `og-image.jpg` (1200x630) criada
 - [ ] Domínio atualizado em `index.html`, `robots.txt` e `sitemap.xml`

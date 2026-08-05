@@ -64,10 +64,11 @@ src/
 ├── data/        Fonte única de verdade: church, services, events, ministries, testimonials,
 │                beliefs, faq, gallery, navigation, privacy
 ├── lib/         schedule (próximo culto no fuso America/Sao_Paulo), calendar (.ics + Google),
-│                share (Web Share + fallback), api (POST dos formulários), analytics (com
-│                consentimento), env, utils, site-ui (contexto dos modais), router
+│                share (Web Share + fallback), api (grava no Supabase), supabase (cliente),
+│                adminAuth (sessão do painel), adminData (leitura/atualização dos pedidos),
+│                analytics (com consentimento), env, utils, site-ui (contexto dos modais), router
 ├── hooks/       useNextService, usePrefersReducedMotion, useFocusTrap, useScrollLock,
-│                useSessionFlag
+│                useSessionFlag, useNoIndex
 ├── components/
 │   ├── ui/       GradientButton, SectionHeader, AnimatedBorder, VideoBackground, Marquee,
 │   │             Modal, Lightbox, MediaPlaceholder, Logo, Reveal
@@ -78,8 +79,13 @@ src/
 │   │             VisitPlanner, Prayer, Location
 │   └── forms/    VisitPlannerForm, PrayerRequestForm, Field, Checkbox, FormStatus
 ├── pages/       HomePage (lazy nas seções abaixo da dobra), PrivacyPage, NotFoundPage
+│   └── admin/   AdminLoginPage, AdminDashboardPage, RequireAdminAuth (painel restrito, `/admin`)
 └── types/       Service, ChurchEvent, Ministry, Testimonial, Belief, FaqItem, GalleryItem…
 ```
+
+`supabase/schema.sql` e `supabase/functions/notify-new-submission/` ficam fora de `src/` —
+são o schema do banco e a função de e-mail, aplicados direto no painel do Supabase (não fazem
+parte do build do Vite). Setup completo em `docs/PAINEL-ADMINISTRATIVO.md`.
 
 ## Detalhes que costumam pegar
 
@@ -89,8 +95,15 @@ src/
 - **`weekday`** segue o padrão JavaScript: 0 = domingo … 6 = sábado.
 - **Vídeo do hero**: HLS (`VITE_HERO_HLS_URL`) → MP4 local → imagem → placeholder. Sempre mudo.
   Pula o vídeo em `saveData`, 2G/3G ou `prefers-reduced-motion`.
-- **Formulários**: `POST {VITE_API_URL}/visita` e `/oracao`. Sem `VITE_API_URL`, o envio é
-  simulado em dev e desativado em produção. Têm honeypot, trava de envio duplicado e validação.
+- **Formulários**: `src/lib/api.ts` grava direto nas tabelas `prayer_requests`/`visit_requests`
+  do Supabase (`src/lib/supabase.ts`). Sem `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`, o envio
+  é simulado em dev e desativado em produção. Têm honeypot, trava de envio duplicado e validação.
+  RLS garante que o site só consegue inserir — ler e atualizar exige login de admin
+  (`supabase/schema.sql`).
+- **Painel administrativo** (`/admin`): login com Supabase Auth, protegido por `RequireAdminAuth`.
+  Só usuários cadastrados em `admin_users` enxergam os pedidos. Não faz parte do layout público
+  (sem navbar/rodapé) e está fora do índice de busca (`useNoIndex`, `robots.txt`). Notificação por
+  e-mail é opcional, via Edge Function + Resend — sem configurar, os pedidos só aparecem no painel.
 - **Router**: `BrowserRouter` normalmente, `HashRouter` sob protocolo `file:` (build de preview).
 - **JSON-LD**: `src/components/SeoJsonLd.tsx` gera Church/PlaceOfWorship/Organization/Event a
   partir de `src/data/`. Não duplique horários lá.
@@ -98,6 +111,11 @@ src/
 ## Pendências conhecidas
 
 - `VITE_WHATSAPP_NUMBER` vazio no `.env` — sem ele o botão de WhatsApp não aparece.
-- Fotos e vídeos reais ainda não adicionados (ver `public/media/README.md`).
-- `VITE_API_URL` sem endpoint — os formulários ainda não entregam em lugar nenhum.
+- Alguns espaços de foto ainda não têm imagem real (Crianças, Serviço na galeria) — ver
+  `public/media/README.md`.
+- `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` ainda não configuradas neste ambiente — sem elas,
+  os formulários não gravam em lugar nenhum e o painel `/admin` não autentica. Setup em
+  `docs/PAINEL-ADMINISTRATIVO.md`.
+- Notificação por e-mail (Edge Function `notify-new-submission`) ainda não implantada — precisa
+  do CLI do Supabase e de uma chave da Resend, ambos passo a passo no mesmo doc.
 - Domínio provisório em `index.html`, `public/robots.txt` e `public/sitemap.xml`.
