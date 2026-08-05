@@ -3,13 +3,13 @@ import { Check, HandHeart, MessageCircle } from 'lucide-react'
 import { gospelSteps } from '@/data/beliefs'
 import { whatsappLink, whatsappMessages } from '@/data/church'
 import { track } from '@/lib/analytics'
-import { scrollToSection } from '@/lib/utils'
+import { asset, scrollToSection } from '@/lib/utils'
 import { GradientButton, GradientLinkButton } from '@/components/ui/GradientButton'
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { AnimatedBorder } from '@/components/ui/AnimatedBorder'
 
-const jesusImage = '/media/jesus.jpg'
+const jesusImage = asset('/media/jesus.jpg')
 
 export function JesusSection(): JSX.Element {
   const whatsapp = whatsappLink(whatsappMessages.jesus)

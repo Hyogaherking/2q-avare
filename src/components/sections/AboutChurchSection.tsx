@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
+import { asset } from '@/lib/utils'
 
 interface Tile {
   id: string
@@ -18,21 +19,23 @@ const tiles: readonly Tile[] = [
     alt: 'Igreja reunida em adoração durante a celebração',
     hint: '/public/media/igreja/adoracao.webp',
     className: 'col-span-2 row-span-2 aspect-[4/3] sm:aspect-auto',
-    image: '/media/igreja/adoracao.jpg',
+    image: asset('/media/igreja/adoracao.jpg'),
   },
   {
     id: 'comunhao',
     caption: 'Comunhão',
-    alt: 'Pessoas conversando na entrada da igreja após o culto',
+    alt: 'Duas gerações da igreja adorando juntas durante um culto',
     hint: '/public/media/igreja/comunhao.webp',
     className: 'col-span-2 aspect-[16/10] sm:col-span-1',
+    image: asset('/media/igreja/comunhao.jpg'),
   },
   {
     id: 'familia',
     caption: 'Família',
-    alt: 'Uma família chegando para o culto de domingo',
+    alt: 'Uma família reunida na Festa da Cruzada da igreja',
     hint: '/public/media/igreja/familia.webp',
     className: 'col-span-2 aspect-[16/10] sm:col-span-1',
+    image: asset('/media/igreja/familia.jpg'),
   },
   {
     id: 'palavra',
@@ -40,7 +43,7 @@ const tiles: readonly Tile[] = [
     alt: 'Momento da pregação da Palavra',
     hint: '/public/media/igreja/palavra.webp',
     className: 'col-span-2 aspect-[16/9]',
-    image: '/media/igreja/palavra.jpg',
+    image: asset('/media/igreja/palavra.jpg'),
   },
 ]
 

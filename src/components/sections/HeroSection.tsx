@@ -5,7 +5,7 @@ import { church, addressLine } from '@/data/church'
 import { scheduleLine } from '@/data/services'
 import { env } from '@/lib/env'
 import { track } from '@/lib/analytics'
-import { scrollToSection } from '@/lib/utils'
+import { asset, scrollToSection } from '@/lib/utils'
 import { useSiteUI } from '@/lib/site-ui'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { useNextService } from '@/hooks/useNextService'
@@ -85,9 +85,9 @@ export function HeroSection({ ready }: Props): JSX.Element {
       className="grain vignette relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-28 pt-32 sm:pb-32 lg:pb-24"
     >
       <VideoBackground
-        src="/media/hero-culto.mp4"
+        src={asset('/media/hero-culto.mp4')}
         hlsSrc={env.heroHlsUrl || undefined}
-        poster="/media/hero-poster.jpg"
+        poster={asset('/media/hero-poster.jpg')}
         placeholderLabel="Vídeo de um culto na 2ª Quadrangular de Avaré"
         placeholderHint="/public/media/hero-culto.mp4"
         overlayOpacity={0.52}

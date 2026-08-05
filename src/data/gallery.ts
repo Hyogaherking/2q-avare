@@ -1,3 +1,4 @@
+import { asset } from '@/lib/utils'
 import type { GalleryItem } from '@/types'
 
 /**
@@ -16,21 +17,23 @@ export const galleryItems: readonly GalleryItem[] = [
     caption: 'Adoração',
     alt: 'Banda e pregador no palco durante um culto na 2ª Quadrangular de Avaré',
     span: 'lg',
-    src: '/media/gallery/adoracao.jpg',
+    src: asset('/media/gallery/adoracao.jpg'),
   },
   {
     id: 'louvor',
     category: 'Louvor',
     caption: 'Louvor',
-    alt: 'Equipe de louvor conduzindo a igreja em canto',
+    alt: 'Ministro conduzindo a igreja em louvor, com a congregação ao fundo',
     span: 'md',
+    src: asset('/media/gallery/louvor.jpg'),
   },
   {
     id: 'oracao',
     category: 'Comunhão',
     caption: 'Oração',
-    alt: 'Pessoas orando juntas ao final do culto',
+    alt: 'Congregação com as mãos levantadas durante um momento de oração',
     span: 'tall',
+    src: asset('/media/gallery/oracao.jpg'),
   },
   {
     id: 'palavra',
@@ -38,21 +41,23 @@ export const galleryItems: readonly GalleryItem[] = [
     caption: 'Palavra',
     alt: 'Pregação da Palavra durante a celebração',
     span: 'md',
-    src: '/media/gallery/palavra.jpg',
+    src: asset('/media/gallery/palavra.jpg'),
   },
   {
     id: 'familias',
     category: 'Famílias',
     caption: 'Família',
-    alt: 'Famílias reunidas na entrada da igreja',
+    alt: 'Uma família reunida na Festa da Cruzada da igreja',
     span: 'wide',
+    src: asset('/media/gallery/familias.jpg'),
   },
   {
     id: 'jovens',
     category: 'Jovens',
     caption: 'Comunhão',
-    alt: 'Jovens conversando após o culto',
+    alt: 'Um casal jovem da igreja durante a Festa da Cruzada',
     span: 'sm',
+    src: asset('/media/gallery/jovens.jpg'),
   },
   {
     id: 'criancas',

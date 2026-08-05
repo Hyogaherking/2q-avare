@@ -2,6 +2,13 @@ export function cn(...classes: Array<string | false | null | undefined>): string
   return classes.filter(Boolean).join(' ')
 }
 
+/** Resolve um caminho de /public (ex.: '/media/foo.jpg') sob o base path do
+ *  build (necessário quando o site é publicado num subcaminho, como no
+ *  GitHub Pages). Em produção normal, BASE_URL é '/' e o caminho não muda. */
+export function asset(path: string): string {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+}
+
 export function onlyDigits(value: string): string {
   return value.replace(/\D+/g, '')
 }

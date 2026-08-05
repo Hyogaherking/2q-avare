@@ -4,6 +4,7 @@ import { scheduleLine } from '@/data/services'
 import { env } from '@/lib/env'
 import { track } from '@/lib/analytics'
 import { useSiteUI } from '@/lib/site-ui'
+import { asset } from '@/lib/utils'
 import { GradientButton, GradientLinkButton } from '@/components/ui/GradientButton'
 import { VideoBackground } from '@/components/ui/VideoBackground'
 import { Marquee } from '@/components/ui/Marquee'
@@ -26,8 +27,8 @@ export function FooterVideo(): JSX.Element {
   return (
     <footer className="grain relative overflow-hidden border-t border-stroke">
       <VideoBackground
-        src="/media/footer-culto.mp4"
-        poster="/media/footer-poster.jpg"
+        src={asset('/media/footer-culto.mp4')}
+        poster={asset('/media/footer-poster.jpg')}
         placeholderLabel="Vídeo da igreja reunida em adoração"
         placeholderHint="/public/media/footer-culto.mp4"
         overlayOpacity={0.78}
